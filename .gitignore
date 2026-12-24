@@ -1,4 +1,8 @@
+# Local secrets
+.env
+
+# Go build artifacts
 /tmp/
 /server
 *.out
-.env
+*.exe
