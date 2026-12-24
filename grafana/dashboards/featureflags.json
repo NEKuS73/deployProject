@@ -1,0 +1,44 @@
+{
+  "title": "Feature Flags — Nikita Kuznetsov (ESOF401)",
+  "uid": "featureflags-main",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Evaluations / sec by result",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "sum by (result) (rate(flag_evaluations_total[1m]))",
+          "legendFormat": "{{result}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "p95 evaluation latency (s)",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, flag) (rate(flag_evaluation_duration_seconds_bucket[1m])))",
+          "legendFormat": "{{flag}}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Validation errors (total)",
+      "gridPos": { "x": 0, "y": 8, "w": 6, "h": 6 },
+      "targets": [{ "expr": "flag_validation_errors_total" }]
+    },
+    {
+      "type": "stat",
+      "title": "Flags created (total)",
+      "gridPos": { "x": 6, "y": 8, "w": 6, "h": 6 },
+      "targets": [{ "expr": "flags_created_total" }]
+    }
+  ]
+}
